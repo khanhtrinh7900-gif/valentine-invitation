@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời mời hẹn hò Valentine</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card: rgba(255,255,255,0.06);
+      --card2: rgba(255,255,255,0.09);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.70);
+      --line: rgba(255,255,255,0.12);
+      --accent: #ff4d7d;
+      --shadow: 0 28px 70px rgba(0,0,0,0.55);
+      --radius: 20px;
+    }
+
+    *{ box-sizing:border-box; }
+    html, body { height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 520px at 20% 18%, rgba(255,77,125,0.10), transparent 60%),
+        radial-gradient(900px 520px at 80% 35%, rgba(255,255,255,0.05), transparent 65%),
+        linear-gradient(180deg, #07080b, #0b0c10);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+
+    /* Subtle grain */
+    .grain{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:0.08;
+      mix-blend-mode: overlay;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    }
+
+    .wrap{
+      min-height:100%;
+      display:grid;
+      place-items:center;
+      padding: 28px 16px;
+    }
+
+    .card{
+      width:min(920px, 100%);
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.03));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .card.ready{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+      letter-spacing:0.2px;
+    }
+    .brand .dot{
+      width:8px; height:8px; border-radius:99px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255,77,125,0.10);
+    }
+    .brand .sig{
+      font-family: "Playfair Display", serif;
+      font-weight:700;
+      font-size: 17px;
+    }
+    .badge{
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.25);
+    }
+
+    .content{
+      padding: 22px;
+      display:grid;
+      gap: 14px;
+    }
+
+    .pane{
+      background: linear-gradient(180deg, var(--card2), rgba(255,255,255,0.03));
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) - 6px);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .headline{
+      font-family: "Playfair Display", serif;
+      font-size: clamp(26px, 3.6vw, 40px);
+      line-height: 1.12;
+      margin: 4px 0 8px;
+      letter-spacing: 0.2px;
+    }
+
+    .sub{
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+      margin:0;
+      white-space: pre-line;
+    }
+
+    .divider{
+      height:1px;
+      background: rgba(255,255,255,0.10);
+      margin: 14px 0;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 720px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .info{
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,0.22);
+      border-radius: 14px;
+      padding: 12px 12px;
+      min-height: 72px;
+    }
+    .k{
+      font-size: 11px;
+      color: rgba(255,255,255,0.62);
+      margin-bottom: 5px;
+      letter-spacing:0.22px;
+      text-transform: uppercase;
+    }
+    .v{
+      font-size: 14.5px;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .actions{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    button, a.btn{
+      appearance:none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      cursor:pointer;
+      transition: transform .12s ease, background .2s ease, opacity .2s ease;
+      user-select:none;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 8px;
+    }
+    button:hover, a.btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.08);
+    }
+    button:active, a.btn:active{ transform: translateY(0px) scale(0.99); }
+
+    .yes{
+      border-color: rgba(255,77,125,0.35);
+      background: rgba(255,77,125,0.10);
+    }
+    .yes:hover{ background: rgba(255,77,125,0.14); }
+
+    .no{
+      background: rgba(255,255,255,0.03);
+      border-color: rgba(255,255,255,0.14);
+      position:relative;
+    }
+    .no.locked{
+      cursor:not-allowed;
+      opacity: 0.65;
+    }
+
+    /* Secret message */
+    .secret{
+      display:none;
+      margin-top: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,77,125,0.22);
+      background: rgba(255,77,125,0.06);
+      padding: 14px 14px;
+      animation: secretIn .55s ease forwards;
+    }
+    @keyframes secretIn{
+      from{ opacity:0; transform: translateY(6px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+    .secret h3{
+      margin: 0 0 6px;
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      letter-spacing: 0.2px;
+    }
+    .secret p{
+      margin:0 0 12px;
+      color: rgba(255,255,255,0.84);
+      line-height: 1.7;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    /* Modal love letter */
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      place-items:center;
+      padding: 18px;
+      background: rgba(0,0,0,0.62);
+      backdrop-filter: blur(6px);
+      z-index: 90;
+    }
+    .modal.show{ display:grid; }
+    .modalCard{
+      width: min(760px, 100%);
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modalTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.12);
+    }
+    .modalTop .t{
+      font-family:"Playfair Display", serif;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+    .modalBody{
+      padding: 16px;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.8;
+      font-size: 14.5px;
+      white-space: pre-line;
+    }
+
+    /* Intro overlay */
+    .overlay{
+      position:fixed;
+      inset:0;
+      display:grid;
+      place-items:center;
+      padding: 20px;
+      background:
+        radial-gradient(900px 600px at 30% 20%, rgba(255,77,125,0.10), transparent 60%),
+        linear-gradient(180deg, #07080b, #0b0c10);
+      z-index:50;
+      transition: opacity .6s ease;
+    }
+    .overlay.fade{
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .lockbox{
+      width: min(560px, 100%);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .lockbox h1{
+      font-family: "Playfair Display", serif;
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: 0.2px;
+    }
+    .lockbox p{
+      margin:0 0 14px;
+      color: var(--muted);
+      line-height:1.65;
+      font-size: 14px;
+    }
+    .row{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .input{
+      flex: 1 1 260px;
+      min-width: 220px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(0,0,0,0.30);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 14px;
+      outline: none;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+    }
+    .hint{
+      font-size: 12px;
+      color: rgba(255,255,255,0.60);
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+    .error{
+      margin-top: 10px;
+      color: rgba(255,107,107,0.95);
+      font-size: 13px;
+      min-height: 18px;
+    }
+
+    /* Envelope reveal stage (longer + slower) */
+    .envelopeStage{
+      width:min(720px, 100%);
+      display:none;
+      place-items:center;
+      gap: 14px;
+      text-align:center;
+    }
+    .envCaption{
+      color: rgba(255,255,255,0.62);
+      font-size: 13px;
+      letter-spacing: 0.2px;
+    }
+
+    .envelope{
+      width: min(520px, 92vw);
+      height: 320px;
+      position:relative;
+      filter: drop-shadow(0 26px 60px rgba(0,0,0,0.6));
+      transform: translateY(12px);
+      opacity: 0;
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .envelope.show{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .env-back{
+      position:absolute; inset: 0;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.16);
+      overflow:hidden;
+    }
+    .env-back:before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(900px 260px at 25% 25%, rgba(255,77,125,0.12), transparent 60%),
+        radial-gradient(900px 260px at 80% 60%, rgba(255,255,255,0.06), transparent 60%);
+    }
+
+    .letter{
+      position:absolute;
+      left: 50%;
+      bottom: 22px;
+      width: 86%;
+      height: 80%;
+      transform: translateX(-50%) translateY(34px);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.84));
+      color: rgba(20,18,22,0.90);
+      border: 1px solid rgba(0,0,0,0.10);
+      box-shadow: 0 18px 55px rgba(0,0,0,0.22);
+      overflow:hidden;
+      transition: transform 2.1s cubic-bezier(.18,.85,.18,1);
+    }
+    .letterInner{
+      padding: 18px 18px;
+      display:grid;
+      gap: 10px;
+      text-align:left;
+    }
+    .letterTitle{
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+      letter-spacing:0.2px;
+    }
+    .letterLine{
+      font-size: 13.5px;
+      opacity:0.85;
+      line-height:1.6;
+      white-space: pre-line;
+    }
+    .sigLine{
+      font-size: 12.5px;
+      opacity:0.78;
+    }
+
+    .env-front{
+      position:absolute; inset: 0;
+      border-radius: 22px;
+      pointer-events:none;
+    }
+    .env-front:before{
+      content:"";
+      position:absolute;
+      left: 0; right: 0;
+      bottom: 0;
+      height: 58%;
+      border-radius: 0 0 22px 22px;
+      background: rgba(0,0,0,0.18);
+      border-top: 1px solid rgba(255,255,255,0.10);
+      border-left: 1px solid rgba(255,255,255,0.10);
+      border-right: 1px solid rgba(255,255,255,0.10);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      opacity: 0.85;
+      backdrop-filter: blur(4px);
+    }
+
+    .env-flap{
+      position:absolute;
+      left: 50%;
+      top: 0;
+      width: 96%;
+      height: 62%;
+      transform: translateX(-50%);
+      transform-origin: 50% 0%;
+      border-radius: 22px 22px 18px 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transition: transform 2.0s cubic-bezier(.18,.85,.18,1);
+      backdrop-filter: blur(4px);
+    }
+
+    /* A slower, more deliberate reveal */
+    .envelope.open .env-flap{
+      transform: translateX(-50%) rotateX(165deg);
+    }
+    .envelope.open .letter{
+      transform: translateX(-50%) translateY(-30px);
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+      opacity:0;
+      transition: opacity .25s ease, transform .25s ease;
+      z-index: 95;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .fineprint{
+      color: rgba(255,255,255,0.60);
+      font-size: 12.5px;
+      line-height:1.6;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grain"></div>
+  <div class="toast" id="toast"></div>
+
+  <!-- Love letter modal -->
+  <div class="modal" id="modal">
+    <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalTop">
+        <div class="t" id="modalTitle">Một lá thư nhỏ</div>
+        <button id="closeModalBtn" title="Đóng">Đóng ✕</button>
+      </div>
+      <div class="modalBody" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Intro / Password Overlay -->
+  <div class="overlay" id="overlay">
+    <div class="lockbox" id="lockbox">
+      <h1>Bí mật nhỏ…</h1>
+      <p>Vui lòng nhập ngày sinh của em để mở lời mời.</p>
+      <div class="row">
+        <input id="dobInput" class="input" type="password" inputmode="numeric" autocomplete="off"
+               placeholder="VD: 14/02/2000 hoặc 2000-02-14" />
+        <button id="unlockBtn">Mở 🔓</button>
+      </div>
+      <div class="hint">
+        Gợi ý: Nhập theo <b>DD/MM/YYYY</b>, <b>DDMMYYYY</b>, hoặc <b>YYYY-MM-DD</b>.
+      </div>
+      <div class="error" id="errorMsg"></div>
+    </div>
+
+    <!-- Envelope animation stage -->
+    <div class="envelopeStage" id="envelopeStage" aria-hidden="true">
+      <div class="envelope" id="envelope" aria-hidden="true">
+        <div class="env-back"></div>
+        <div class="letter">
+          <div class="letterInner">
+            <div class="letterTitle">Gửi <span id="letterName">em</span> 💌</div>
+            <div class="letterLine" id="letterLine">
+              Em vừa nhận được một lời mời.\n
+              Vui lòng mở với mức độ háo hức “vừa đủ”… hoặc không cũng được.
+            </div>
+            <div class="sigLine" id="letterSig">— Từ anh, với tất cả yêu thương</div>
+          </div>
+        </div>
+        <div class="env-flap"></div>
+        <div class="env-front"></div>
+      </div>
+      <div class="envCaption" id="envCaption">Đang mở phong bì… từ từ thôi, cho sang.</div>
+    </div>
+  </div>
+
+  <!-- Main Invitation -->
+  <div class="wrap">
+    <div class="card" id="mainCard" aria-hidden="true">
+      <div class="topbar">
+        <div class="brand">
+          <span class="dot"></span>
+          <div class="sig">Lời mời hẹn hò Valentine</div>
+        </div>
+        <div class="badge" id="countdownBadge">Đang tải…</div>
+      </div>
+
+      <div class="content">
+        <div class="pane">
+          <div class="headline" id="greeting">Xin chào, em được mời…</div>
+          <p class="sub" id="subline">
+            Một buổi hẹn hò yêu xa... như mọi khi!
+          </p>
+
+          <div class="divider"></div>
+
+          <!-- Time-zone intelligence: VN time + your time -->
+          <div class="grid">
+            <div class="info">
+              <div class="k" id="vnLabel">Giờ Việt Nam</div>
+              <div class="v" id="vnDateTime">—</div>
+            </div>
+            <div class="info">
+              <div class="k" id="myLabel">Giờ của anh</div>
+              <div class="v" id="myDateTime">—</div>
+            </div>
+            <div class="info">
+              <div class="k">Địa điểm</div>
+              <div class="v" id="addrText">—</div>
+            </div>
+            <div class="info">
+              <div class="k">Ghi chú</div>
+              <div class="v" id="noteText">—</div>
+            </div>
+          </div>
+
+          <div class="actions" id="rsvpArea">
+            <button class="yes" id="yesBtn">Đồng ý 💗</button>
+            <button class="no" id="noBtn">Không 🙃</button>
+            <a class="btn" id="gcalBtn" target="_blank" rel="noopener" style="display:none;">Thêm vào Google Calendar 📅</a>
+          </div>
+
+          <div class="secret" id="secretBox">
+            <h3 id="secretTitle">Bí mật nhỏ</h3>
+            <p id="secretBody">—</p>
+            <div class="actions">
+              <button id="openLetterBtn">Mở “thư tình” 📝</button>
+            </div>
+          </div>
+
+          <div class="fineprint" id="fineprint">
+            *Lưu ý:* Nút “Không” hoàn toàn được tôn trọng… về mặt lý thuyết.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =======================
+    // TÙY CHỈNH Ở ĐÂY
+    // =======================
+    const CONFIG = {
+      tenEm: "Bếp",                 // ← tên bạn gái
+      ngaySinh: "2000-07-26",          // ← mật khẩu ngày sinh (YYYY-MM-DD)
+
+      tieuDeSuKien: "Hẹn hò Valentine (yêu xa) 💗",
+      // Giờ tại Việt Nam. Định dạng: YYYY-MM-DDTHH:MM
+      batDauVN: "2026-02-14T19:30",    // ← ngày/giờ theo Việt Nam
+      thoiLuongPhut: 90,
+      muiGioVN: "Asia/Ho_Chi_Minh",
+
+      // Địa điểm (snarky)
+      diaDiem: "Nhà của bọn mình, duh.",
+
+      // Ghi chú nhỏ
+      ghiChu:
+        "Dress code: gọn gàng, xinh (không bắt buộc, nhưng anh sẽ rất thích).\n" +
+        "Menu: ăn cùng nhau qua video call.\n" +
+        "Còn lại: bí mật.",
+
+      moTaCalendar:
+        "Hẹn hò yêu xa: ăn tối cùng nhau qua video call, trò chuyện, một bất ngờ nhỏ, và một playlist chậm rãi.\n\nRSVP: Đồng ý 💗",
+
+      // Bí mật mở sau khi bấm “Đồng ý”
+      tieuDeBiMat: "Okay. Bí mật đây:",
+      noiDungBiMat:
+        "Anh đã chuẩn bị một thứ nhỏ.\n" +
+        "Mong bếp sẽ thích ạ 🥹.\n\n" +
+        "Nhớ là khi date là em không được quá đáng yêu trước camera. (Nhưng cứ đáng yêu đi, anh thích mà)",
+
+      // Thư tình (modal)
+      tieuDeThu: "Gựi bếp",
+      noiDungThu:
+        "Bếp à,\n\n" +
+        "Dù xa nhau, anh vẫn thấy em ở trong từng chuyện nhỏ: một bài hát, một món ăn, một đêm với các bạn mà đang thiếu em.\n\n" +
+        "Valentine này, anh mong bọn mình sẽ renew lại tình yêu thêm một năm nữa.\n" +
+        "Anh hứa: anh sẽ luôn chọn em.\n\n" +
+        "Hẹn em một buổi tối thật nhẹ nhàng nhé.\n" +
+        "Nơi nào cũng được, miễn là có em.\n\n" +
+        "— Thối của em",
+
+      chuKyPhongBi: "— Thối của em, với tất cả yêu thương",
+      dongPhongBi:
+        "Mở phong bì từ từ thôi."
+    };
+
+    // Elements
+    const overlay = document.getElementById("overlay");
+    const lockbox = document.getElementById("lockbox");
+    const envelopeStage = document.getElementById("envelopeStage");
+    const envelope = document.getElementById("envelope");
+    const letterName = document.getElementById("letterName");
+    const letterSig = document.getElementById("letterSig");
+    const letterLine = document.getElementById("letterLine");
+    const envCaption = document.getElementById("envCaption");
+
+    const dobInput = document.getElementById("dobInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
+
+    const mainCard = document.getElementById("mainCard");
+    const greeting = document.getElementById("greeting");
+    const countdownBadge = document.getElementById("countdownBadge");
+
+    const vnLabel = document.getElementById("vnLabel");
+    const myLabel = document.getElementById("myLabel");
+    const vnDateTime = document.getElementById("vnDateTime");
+    const myDateTime = document.getElementById("myDateTime");
+
+    const addrText = document.getElementById("addrText");
+    const noteText = document.getElementById("noteText");
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const gcalBtn = document.getElementById("gcalBtn");
+
+    const secretBox = document.getElementById("secretBox");
+    const secretTitle = document.getElementById("secretTitle");
+    const secretBody = document.getElementById("secretBody");
+    const openLetterBtn = document.getElementById("openLetterBtn");
+
+    const toast = document.getElementById("toast");
+
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    // Helpers
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+    function pad2(n){ return String(n).padStart(2, "0"); }
+
+    function parseDOB(input){
+      const s = (input || "").trim();
+      if(!s) return null;
+
+      // DD/MM/YYYY or DD-MM-YYYY or DD.MM.YYYY
+      let m = s.match(/^(\d{2})[\/\-\.](\d{2})[\/\-\.](\d{4})$/);
+      if(m){
+        const dd = +m[1], mm = +m[2], yyyy = +m[3];
+        return `${yyyy}-${pad2(mm)}-${pad2(dd)}`;
+      }
+      // DDMMYYYY
+      m = s.match(/^(\d{2})(\d{2})(\d{4})$/);
+      if(m){
+        const dd = +m[1], mm = +m[2], yyyy = +m[3];
+        return `${yyyy}-${pad2(mm)}-${pad2(dd)}`;
+      }
+      // YYYY-MM-DD
+      m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if(m){
+        return `${m[1]}-${m[2]}-${m[3]}`;
+      }
+      return null;
+    }
+
+    // --- Time zone intelligence ---
+    function getOffsetMinutes(date, timeZone){
+      const dtf = new Intl.DateTimeFormat("vi-VN", {
+        timeZone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+      const parts = dtf.formatToParts(date);
+      const map = {};
+      for(const p of parts){
+        if(p.type !== "literal") map[p.type] = p.value;
+      }
+      const asUTC = Date.UTC(
+        Number(map.year),
+        Number(map.month) - 1,
+        Number(map.day),
+        Number(map.hour),
+        Number(map.minute),
+        Number(map.second)
+      );
+      return (asUTC - date.getTime()) / 60000;
+    }
+
+    function zonedTimeToUtc(isoLocal, timeZone){
+      const [datePart, timePart] = isoLocal.split("T");
+      const [y, mo, d] = datePart.split("-").map(Number);
+      const [hh, mm] = timePart.split(":").map(Number);
+
+      const guess = new Date(Date.UTC(y, mo - 1, d, hh, mm, 0));
+      const offset1 = getOffsetMinutes(guess, timeZone);
+      let utc = new Date(guess.getTime() - offset1 * 60000);
+
+      // second pass to handle DST zones (e.g., Zurich)
+      const offset2 = getOffsetMinutes(utc, timeZone);
+      utc = new Date(guess.getTime() - offset2 * 60000);
+
+      return utc;
+    }
+
+    function formatInZone(date, timeZone){
+      const parts = new Intl.DateTimeFormat("vi-VN", {
+        timeZone,
+        weekday:"long",
+        year:"numeric",
+        month:"long",
+        day:"numeric",
+        hour:"2-digit",
+        minute:"2-digit",
+        hour12:false
+      }).formatToParts(date);
+
+      const map = {};
+      for(const p of parts){
+        if(p.type !== "literal") map[p.type] = p.value;
+      }
+
+      // We'll rebuild a nice 2-line display:
+      // "Thứ bảy, 14 tháng 2, 2026"
+      // "19:30"
+      const dateLine = new Intl.DateTimeFormat("vi-VN", {
+        timeZone, weekday:"long", year:"numeric", month:"long", day:"numeric"
+      }).format(date);
+
+      const timeLine = new Intl.DateTimeFormat("vi-VN", {
+        timeZone, hour:"2-digit", minute:"2-digit", hour12:false
+      }).format(date);
+
+      return `${dateLine}\n${timeLine}`;
+    }
+
+    function addMinutesToLocal(isoLocal, minutes){
+      // Add minutes to VN local wall-clock time (VN has no DST)
+      const [datePart, timePart] = isoLocal.split("T");
+      const [y, mo, d] = datePart.split("-").map(Number);
+      const [hh, mm] = timePart.split(":").map(Number);
+
+      const base = Date.UTC(y, mo - 1, d, hh, mm, 0);
+      const end = new Date(base + minutes * 60 * 1000);
+
+      const yyyy = end.getUTCFullYear();
+      const month = pad2(end.getUTCMonth()+1);
+      const day = pad2(end.getUTCDate());
+      const hours = pad2(end.getUTCHours());
+      const mins = pad2(end.getUTCMinutes());
+      return `${yyyy}-${month}-${day}T${hours}:${mins}`;
+    }
+
+    function toGCalDate(isoLocal){
+      const [datePart, timePart] = isoLocal.split("T");
+      const [y, mo, d] = datePart.split("-");
+      const [hh, mm] = timePart.split(":");
+      return `${y}${mo}${d}T${hh}${mm}00`;
+    }
+
+    function buildGoogleCalendarUrl(){
+      const endLocal = addMinutesToLocal(CONFIG.batDauVN, CONFIG.thoiLuongPhut);
+      const dates = `${toGCalDate(CONFIG.batDauVN)}/${toGCalDate(endLocal)}`;
+
+      const base = "https://calendar.google.com/calendar/render?action=TEMPLATE";
+      const params = new URLSearchParams({
+        text: CONFIG.tieuDeSuKien,
+        dates,
+        details: CONFIG.moTaCalendar,
+        location: CONFIG.diaDiem,
+        ctz: CONFIG.muiGioVN
+      });
+      return `${base}&${params.toString()}`;
+    }
+
+    // Countdown to the true UTC instant of VN local time
+    const eventUtcDate = zonedTimeToUtc(CONFIG.batDauVN, CONFIG.muiGioVN);
+
+    function updateCountdownBadge(){
+      const now = new Date();
+      const diffMs = eventUtcDate - now;
+      if(diffMs <= 0){
+        countdownBadge.textContent = "Đến giờ hẹn rồi 💗";
+        return;
+      }
+      const mins = Math.floor(diffMs / 60000);
+      const days = Math.floor(mins / (60*24));
+      const hours = Math.floor((mins - days*60*24) / 60);
+      const minutes = mins - days*60*24 - hours*60;
+      countdownBadge.textContent = `${days} ngày ${hours} giờ ${minutes} phút`;
+    }
+
+    // No button gag: just locks on hover (no bouncing)
+    let noLocked = false;
+    function lockNoButton(){
+      if(noLocked) return;
+      noLocked = true;
+      noBtn.classList.add("locked");
+      noBtn.textContent = "Không (khóa rồi) 🔒";
+      noBtn.setAttribute("aria-disabled", "true");
+      showToast("Nút “Không” đã bị… tình yêu khóa lại. Xin thông cảm.");
+    }
+
+    // Envelope reveal flow (longer)
+    function playEnvelopeReveal(){
+      lockbox.style.display = "none";
+      envelopeStage.style.display = "grid";
+      envelopeStage.setAttribute("aria-hidden", "false");
+
+      letterName.textContent = CONFIG.tenEm;
+      letterSig.textContent = CONFIG.chuKyPhongBi;
+      letterLine.textContent = CONFIG.dongPhongBi;
+      envCaption.textContent = "Đang mở phong bì… kiên nhẫn nhé.";
+
+      // Slow, deliberate pacing
+      requestAnimationFrame(() => {
+        envelope.classList.add("show");         // 0ms -> fade in
+        setTimeout(() => envelope.classList.add("open"), 900); // open flap after 0.9s
+      });
+
+      // Keep the envelope on-screen longer
+      setTimeout(() => overlay.classList.add("fade"), 3800);
+
+      // Remove overlay + show main
+      setTimeout(() => {
+        overlay.style.display = "none";
+        mainCard.classList.add("ready");
+        showToast("Mở rồi 💗");
+      }, 4400);
+    }
+
+    // Unlock flow
+    function unlock(){
+      const parsed = parseDOB(dobInput.value);
+      if(!parsed){
+        errorMsg.textContent = "Hơi sai định dạng rồi. Em thử lại nha.";
+        return;
+      }
+      if(parsed !== CONFIG.ngaySinh){
+        errorMsg.textContent = "Chưa đúng. Em đang thử hack anh đó hả? 😌";
+        return;
+      }
+
+      // Fill main content before reveal finishes
+      const myTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+
+      greeting.textContent = `Chào ${CONFIG.tenEm}, em được mời đi hẹn hò Valentine với anh.`;
+      vnLabel.textContent = `Giờ Việt Nam (${CONFIG.muiGioVN})`;
+      myLabel.textContent = `Giờ của anh (${myTz})`;
+
+      vnDateTime.textContent = formatInZone(eventUtcDate, CONFIG.muiGioVN);
+      myDateTime.textContent = formatInZone(eventUtcDate, myTz);
+
+      addrText.textContent = CONFIG.diaDiem;
+      noteText.textContent = CONFIG.ghiChu;
+
+      gcalBtn.href = buildGoogleCalendarUrl();
+
+      secretTitle.textContent = CONFIG.tieuDeBiMat;
+      secretBody.textContent = CONFIG.noiDungBiMat;
+
+      modalTitle.textContent = CONFIG.tieuDeThu;
+      modalBody.textContent = CONFIG.noiDungThu;
+
+      updateCountdownBadge();
+      setInterval(updateCountdownBadge, 10000);
+
+      playEnvelopeReveal();
+    }
+
+    // Secret letter modal
+    function openModal(){
+      modal.classList.add("show");
+      showToast("Mở thư rồi nè.");
+    }
+    function closeModal(){
+      modal.classList.remove("show");
+    }
+
+    modal.addEventListener("click", (e) => {
+      if(e.target === modal) closeModal();
+    });
+    closeModalBtn.addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") closeModal();
+    });
+
+    // RSVP
+    yesBtn.addEventListener("click", () => {
+      showToast("Đồng ý?! Tốt. Anh ghi nhận. 💗");
+      gcalBtn.style.display = "inline-flex";
+      secretBox.style.display = "block";
+
+      // Softly de-emphasize No after yes
+      noBtn.style.opacity = "0.55";
+    });
+
+    noBtn.addEventListener("mouseenter", lockNoButton);
+    noBtn.addEventListener("click", (e) => {
+      if(noLocked){
+        e.preventDefault();
+        showToast("Không bấm được đâu. Nó khóa rồi 😌");
+      }
+    });
+
+    openLetterBtn.addEventListener("click", openModal);
+
+    unlockBtn.addEventListener("click", unlock);
+    dobInput.addEventListener("keydown", (e) => {
+      if(e.key === "Enter") unlock();
+    });
+
+    // Init
+    updateCountdownBadge();
+    setTimeout(() => dobInput.focus(), 200);
+  </script>
+</body>
+</html>
